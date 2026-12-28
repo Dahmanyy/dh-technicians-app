@@ -9,7 +9,7 @@ public class Home extends Base {
     final Handler timer = new Handler(Looper.getMainLooper());
     final Runnable tick = new Runnable() { public void run() { if (onList) load(); timer.postDelayed(this, 15000); } };
 
-    @Override protected void onCreate(Bundle b) { super.onCreate(b); menu = this::more; if (prefs().contains("uuid")) showList(); else login(); route(getIntent()); }
+    @Override protected void onCreate(Bundle b) { super.onCreate(b); menu = this::more; if (prefs().contains("uuid")) showList(); else login(); if ("Menu".equals(keptScreen)) more(); keptScreen = null; route(getIntent()); }
     @Override protected void onResume() { super.onResume(); timer.post(tick); }
     @Override protected void onPause() { super.onPause(); timer.removeCallbacks(tick); }
 
@@ -43,7 +43,7 @@ public class Home extends Base {
     }
     void showList() {
         onList = true; screen("Requests", null);
-        text("Welcome, " + prefs().getString("name", "technician") + " \uD83D\uDC4B", 20);
+        text(tr("Welcome") + ", " + prefs().getString("name", "technician") + " \uD83D\uDC4B", 20);
         stats = text("", 14); stats.setTextColor(0xffc58cff);
         EditText search = input("Search ticket, email or phone", 0); search.setText(term);
         search.addTextChangedListener(new TextWatcher() {
@@ -51,7 +51,7 @@ public class Home extends Base {
             public void onTextChanged(CharSequence s, int a, int b, int c) { term = s.toString().toLowerCase().trim(); draw(); }
             public void afterTextChanged(Editable e) {}
         });
-        button("Bug reports", this::bugs);
+        button("Feedback / Bug reports", this::bugs);
         button("Log out", () -> { Notify.leave(); prefs().edit().clear().apply(); all = new JSONArray(); login(); });
         section("Filter");
         HorizontalScrollView hs = add(new HorizontalScrollView(this)); hs.setHorizontalScrollBarEnabled(false);
@@ -63,7 +63,7 @@ public class Home extends Base {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2); lp.rightMargin = dp(8); chips.addView(c, lp);
         }
         String[] sorts = {"Sort: Newest first", "Sort: Oldest first", "Sort: Priority"};
-        Spinner sp = add(new Spinner(this)); sp.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, sorts)); sp.setSelection(sort);
+        Spinner sp = add(new Spinner(this)); sp.setAdapter(adapter(sorts)); sp.setSelection(sort);
         sp.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             public void onItemSelected(AdapterView<?> a, android.view.View v, int i, long id) { if (i != sort) { sort = i; draw(); } }
             public void onNothingSelected(AdapterView<?> a) {}
@@ -107,7 +107,7 @@ public class Home extends Base {
             if (st.equals("Delivered") || st.equals("Cancelled") || st.equals("No Show")) continue;
             open++; if (st.equals("Ready")) ready++; if (s(o, "priority").equals("Urgent")) urgent++;
         }
-        stats.setText(open + " open   \u2022   " + urgent + " urgent   \u2022   " + ready + " ready");
+        stats.setText(open + " " + tr("open") + "   \u2022   " + urgent + " " + tr("urgent") + "   \u2022   " + ready + " " + tr("ready"));
         list.removeAllViews();
         LinearLayout root = page; page = list;
         java.util.List<JSONObject> rows = new java.util.ArrayList<>();
@@ -125,7 +125,7 @@ public class Home extends Base {
     Spinner pick(String label, String[] items, String current) {
         text(label, 13);
         Spinner sp = new Spinner(this, Spinner.MODE_DIALOG);
-        ArrayAdapter<String> a = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, items);
+        ArrayAdapter<String> a = adapter(items);
         sp.setAdapter(a); sp.setSelection(Math.max(0, a.getPosition(current))); return add(sp);
     }
     void detail(JSONObject o) {
@@ -188,7 +188,7 @@ public class Home extends Base {
     void choose(Spinner sp, String value) { sp.setSelection(((ArrayAdapter<String>) sp.getAdapter()).getPosition(value)); }
     void bugs() { reports("bug"); }
     void reports(String kind) {
-        onList = false; screen("Bug reports", this::showList);
+        onList = false; screen("Feedback / Bug reports", this::showList);
         button(kind.equals("bug") ? "\u25CF  Bugs" : "Bugs", () -> reports("bug"));
         button(kind.equals("feedback") ? "\u25CF  Feedback" : "Feedback", () -> reports("feedback"));
         run(() -> http("POST", "/rest/v1/rpc/get_bug_reports", me().toString()), r -> {
