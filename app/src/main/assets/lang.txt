@@ -113,3 +113,18 @@ Not saved|Non enregistré|لم يتم الحفظ
 ●  Feedback|●  Avis|●  الملاحظات
 Log in first|Connectez-vous d’abord|سجّل الدخول أولاً
 Feedback / Bug reports|Avis / Bugs|الملاحظات / الأخطاء
+About|À propos|حول
+Check for updates|Vérifier les mises à jour|التحقق من التحديثات
+Email|E-mail|البريد الإلكتروني
+Log in|Connexion|تسجيل الدخول
+Log out|Déconnexion|تسجيل الخروج
+Menu|Menu|القائمة
+Problem|Problème|المشكلة
+Save|Enregistrer|حفظ
+Share this app|Partager l'app|شارك التطبيق
+Assign to me|M'assigner|إسناد لي
+DH Technicians |DH Technicians |DH Technicians 
+Final price (TND)|Prix final (TND)|السعر النهائي (دينار)
+Paid (TND)|Payé (TND)|المدفوع (دينار)
+Requests|Demandes|الطلبات
+Technician|Technicien|الفني
