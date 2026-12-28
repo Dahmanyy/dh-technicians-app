@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="icon.png" alt="DH Technicians icon" width="128">
+
 # DH Technicians
 
 **The DH TechPro team app for managing repair requests.**
