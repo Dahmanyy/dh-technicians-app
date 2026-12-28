@@ -202,7 +202,8 @@ public class Home extends Base {
         if (!prefs().contains("uuid")) { toast("Log in first"); return; }
         onList = false; screen("Menu", this::showList);
         section("Technician"); text(prefs().getString("name", "") + "\n" + prefs().getString("email", ""), 17);
-        card("Language: English", () -> chooseLang("English", "Fran\u00e7ais"));
+        String[] langNames = {"English", "Fran\u00e7ais"};
+        card("Language: " + langNames[lang()], () -> chooseLang(langNames));
         card("Share this app", this::share); card("Check for updates", () -> update(true));
         section("About"); text("DH Technicians " + BuildConfig.VERSION_NAME + "\nDeveloped by Abderrahmen Benali", 15);
     }
