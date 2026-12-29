@@ -37,7 +37,7 @@ public class Home extends Base {
             String e = email.getText().toString().trim(), u = uuid.getText().toString().trim();
             run(() -> http("POST", "/rest/v1/rpc/technician_authenticate", new JSONObject().put("tech_email", e).put("tech_uuid", u).toString()), r -> {
                 if (!r.startsWith("{")) { toast("Wrong email or UUID"); return; }
-                prefs().edit().putString("email", e).putString("uuid", u).putString("name", new JSONObject(r).optString("full_name")).apply(); Notify.topic(prefs()); showList();
+                prefs().edit().putString("email", e).putString("uuid", u).putString("name", new JSONObject(r).optString("full_name")).apply(); Notify.topic(prefs()); announce = true; showList();
             });
         });
     }
@@ -70,13 +70,22 @@ public class Home extends Base {
         });
         list = add(new LinearLayout(this)); list.setOrientation(LinearLayout.VERTICAL);
         draw(); load();
+        reload = this::load;
     }
     void load() {
         run(() -> http("POST", "/rest/v1/rpc/get_technician_service_requests", me().toString()), r -> {
             JSONArray fresh = new JSONArray(r);
             if (fresh.length() > all.length() && all.length() > 0) toast("New request received");
-            all = fresh; if (onList) draw();
+            all = fresh; if (onList) { draw(); notice(undelivered()); }
         });
+    }
+    int undelivered() {
+        int n = 0;
+        for (int i = 0; i < all.length(); i++) {
+            String st = s(all.optJSONObject(i), "status");
+            if (!st.equals("Delivered") && !st.equals("Cancelled") && !st.equals("No Show")) n++;
+        }
+        return n;
     }
     void flag(JSONObject o, TextView card) {
         card.setMaxLines(10);
@@ -189,6 +198,7 @@ public class Home extends Base {
     void bugs() { reports("bug"); }
     void reports(String kind) {
         onList = false; screen("Feedback / Bug reports", this::showList);
+        reload = () -> reports(kind);
         button(kind.equals("bug") ? "\u25CF  Bugs" : "Bugs", () -> reports("bug"));
         button(kind.equals("feedback") ? "\u25CF  Feedback" : "Feedback", () -> reports("feedback"));
         run(() -> http("POST", "/rest/v1/rpc/get_bug_reports", me().toString()), r -> {
