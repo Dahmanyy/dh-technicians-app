@@ -1,0 +1,27 @@
+{
+  "name": "dh-technicians",
+  "version": "1.0.0",
+  "description": "DH Technicians",
+  "author": "Abderrahmen Benali",
+  "main": "main.js",
+  "devDependencies": {
+    "electron": "37.2.0",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "com.dhtechpro.technician",
+    "productName": "DH Technicians",
+    "files": [
+      "*.js",
+      "*.html"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Utility"
+    },
+    "artifactName": "DH-Technicians-${version}.${ext}"
+  }
+}
