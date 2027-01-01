@@ -1,9 +1,14 @@
 {
   "name": "dh-technicians",
-  "version": "1.0.0",
-  "description": "DH Technicians",
+  "productName": "DH Technicians",
+  "version": "1.0.1",
+  "description": "DH Technicians - manage repair requests",
   "author": "Abderrahmen Benali",
   "main": "main.js",
+  "dhKind": "technician",
+  "scripts": {
+    "start": "electron ."
+  },
   "devDependencies": {
     "electron": "37.2.0",
     "electron-builder": "26.0.12"
@@ -11,17 +16,63 @@
   "build": {
     "appId": "com.dhtechpro.technician",
     "productName": "DH Technicians",
+    "copyright": "Abderrahmen Benali",
+    "directories": {
+      "buildResources": "build"
+    },
     "files": [
-      "*.js",
-      "*.html"
+      "main.js",
+      "preload.js",
+      "index.html",
+      "*.css",
+      "common.js",
+      "app.js",
+      "config.js",
+      "repo.js",
+      "lang.js",
+      "logo.svg",
+      "icon.png",
+      "vendor/**"
     ],
     "win": {
-      "target": "nsis"
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DH Technicians",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "artifactName": "DH-Technicians-Setup-${version}.${ext}"
     },
     "linux": {
-      "target": "AppImage",
-      "category": "Utility"
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Utility",
+      "synopsis": "DH Technicians - manage repair requests",
+      "executableName": "dh-technicians"
     },
-    "artifactName": "DH-Technicians-${version}.${ext}"
+    "appImage": {
+      "artifactName": "DH-Technicians-${version}.${ext}"
+    }
   }
 }
