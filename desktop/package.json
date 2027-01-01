@@ -6,6 +6,7 @@
   "author": "Abderrahmen Benali",
   "main": "main.js",
   "dhKind": "technician",
+  "dhAppId": "com.dhtechpro.technician",
   "scripts": {
     "start": "electron ."
   },
